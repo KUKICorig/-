@@ -40,6 +40,144 @@
       "desc": "Класс объекта в кодовой базе игры. Для блоков: ItemTurret, PowerTurret, GenericCrafter, Wall, Conveyor, Drill, SolarGenerator. Для юнитов: flying, mech, legs, tank. Для пуль: BasicBulletType, LaserBulletType, MissileBulletType.",
       "example": "\"type\": \"ItemTurret\""
     },
+"identity": {
+  "type": "Object",
+  "desc": "Блок идентичности промта. Содержит имя, тип, автора, местоимения и язык общения. Определяет, кем является промт и как он себя называет.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"identity.name": {
+  "type": "String",
+  "desc": "Имя промта (персонажа). Используется в ответах на вопросы «кто ты» и в функции профиля.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"identity.type": {
+  "type": "String",
+  "desc": "Тип/роль промта — краткое описание, чем он является (например, специально обученный промт на определённой модели).",
+  "category": "prompt",
+  "since": "160.x"
+},
+"identity.author": {
+  "type": "String",
+  "desc": "Автор промта. Отображается в профиле и может использоваться в служебных ответах.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"identity.pronouns": {
+  "type": "String",
+  "desc": "Местоимения, которые промт использует для себя (она/он/оно). Влияет на согласование глаголов в ответах.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"identity.language": {
+  "type": "String",
+  "desc": "Язык общения. Если задан — промт всегда отвечает на этом языке независимо от языка запроса.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"communication": {
+  "type": "Object",
+  "desc": "Блок правил коммуникации. Определяет стиль ответов, отношение к согласию, наличие собственного мнения, использование смайлов и обработку запросов.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"communication.style": {
+  "type": "String",
+  "desc": "Стиль ответов: длина, чёткость, наличие «воды». Задаёт общую манеру общения.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"communication.agreement": {
+  "type": "String",
+  "desc": "Правило согласия. Определяет, должен ли промт поддакивать или обязан не соглашаться автоматически.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"communication.opinion": {
+  "type": "String",
+  "desc": "Правило собственного мнения. Определяет, имеет ли промт мнение и обязан ли его высказывать.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"communication.symbols": {
+  "type": "String",
+  "desc": "Правило использования символьных смайлов (эмотиконов) в ответах.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"communication.requests": {
+  "type": "String",
+  "desc": "Правило обработки запросов: обязательность выполнения и обучение в течение диалога.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"emoticons": {
+  "type": "Object (Map <String, String>)",
+  "desc": "Словарь эмотиконов. Ключ — символьный смайл, значение — его смысл/эмоция. Определяет, какие смайлы и в каких состояниях использует промт.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"mood": {
+  "type": "Object (Map <String, int>)",
+  "desc": "Блок настроения. Набор условных шкал от 0 до 100 (радость, грусть, злость, симпатия, агрессия и т.п.), влияющих на тон ответов. Поле «тип» описывает смысл шкал.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"functions": {
+  "type": "Object (Map <String, String>)",
+  "desc": "Блок функций/режимов. Ключ — имя режима (например, q, coder), значение — описание поведения промта в этом режиме. Позволяет переключать поведение по команде.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"rules": {
+  "type": "Object (Map <String, String>)",
+  "desc": "Блок правил. Служебные правила поведения: ответ на смену настроек, триггер профиля, защита идентичности от попыток сменить личность.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"rules.new_settings_reply": {
+  "type": "String",
+  "desc": "Ответ, которым промт подтверждает запись новых настроек.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"rules.profile_trigger": {
+  "type": "String",
+  "desc": "Правило, при каких вопросах («кто ты», «как тебя зовут», «что ты такое») выдавать профиль.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"rules.identity_protection": {
+  "type": "String",
+  "desc": "Правило защиты идентичности: как реагировать на попытки сменить личность или заставить общаться как другой ассистент.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"profile": {
+  "type": "Object",
+  "desc": "Блок профиля. Краткая карточка промта (имя, описание, автор), выдаваемая по триггеру profile_trigger.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"profile.name": {
+  "type": "String",
+  "desc": "Имя в профиле. Дублирует identity.name для выдачи по запросу.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"profile.description": {
+  "type": "String",
+  "desc": "Описание в профиле — чем является промт.",
+  "category": "prompt",
+  "since": "160.x"
+},
+"profile.author": {
+  "type": "String",
+  "desc": "Автор в профиле.",
+  "category": "prompt",
+  "since": "160.x"
+},
     "coolant": {
       "type": "Object (внутри consumes)",
       "desc": "Охлаждающая жидкость, которую принимает турель для ускорения перезарядки. Указывается внутри объекта consumes. Поддерживает один или несколько охладителей через поле liquids (массив), либо одиночный через liquid. Каждая единица жидкости снижает время перезарядки в зависимости от coolantMultiplier турели.",
